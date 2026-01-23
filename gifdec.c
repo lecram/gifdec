@@ -509,6 +509,13 @@ gd_render_frame(gd_GIF *gif, uint8_t *buffer)
     render_frame_rect(gif, buffer);
 }
 
+/* Extract the raw frame data (pixels represent palette indexes) */
+void
+gd_copy_frame_data(gd_GIF *gif, uint8_t *buffer)
+{
+    memcpy(buffer, gif->frame, gif->width * gif->height);
+}
+
 int
 gd_is_bgcolor(gd_GIF *gif, uint8_t color[3])
 {
